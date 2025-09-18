@@ -26,7 +26,6 @@ interface UpdateItem {
 
 interface LayoutConfig {
   statsTemplate: string
-  actionsTemplate: string
 }
 
 interface PageData {
@@ -121,7 +120,6 @@ Page<PageData>({
     ],
     layout: {
       statsTemplate: 'repeat(1, minmax(0, 1fr))',
-      actionsTemplate: 'repeat(1, minmax(0, 1fr))',
     },
   },
 
@@ -154,11 +152,9 @@ Page<PageData>({
 
   updateLayout() {
     const statsTemplate = this.resolveGridTemplate(this.data.stats?.length ?? 0)
-    const actionsTemplate = this.resolveGridTemplate(this.data.actions?.length ?? 0)
 
     this.setData({
       'layout.statsTemplate': statsTemplate,
-      'layout.actionsTemplate': actionsTemplate,
     })
   },
 
