@@ -112,10 +112,10 @@ Page<PageData>({
         timestamp: '进行中',
       },
       {
-        id: 'update-maker-community',
-        title: '开源硬件分享',
-        detail: '整理装置制作笔记与工具经验，回馈给创客社区。',
-        timestamp: '社区',
+        id: 'update-wechat-mini-program',
+        title: '微信小程序开发',
+        detail: '设计并实现实用的微信小程序。',
+        timestamp: '进行中',
       },
     ],
     layout: {
