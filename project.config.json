@@ -1,5 +1,5 @@
 {
-  "description": "Ideas Hub 项目配置文件",
+  "description": "Mini Tangmeifa project configuration file",
   "miniprogramRoot": "dist/",
   "srcMiniprogramRoot": "dist/",
   "compileType": "miniprogram",

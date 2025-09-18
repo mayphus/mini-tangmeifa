@@ -3,7 +3,7 @@ import { getIconCollections, iconsPlugin } from '@egoist/tailwindcss-icons'
 
 export default <Config>{
   content: [
-    // 添加你需要提取的文件目录
+    // Add the directories that should be scanned for Tailwind classes
     'src/**/*.{wxml,js,ts}',
   ],
   theme: {
@@ -15,7 +15,7 @@ export default <Config>{
     }),
   ],
   corePlugins: {
-    // 小程序不需要 preflight 和 container，因为这主要是给 h5 的，如果你要同时开发小程序和 h5 端，你应该使用环境变量来控制它
+    // Mini programs do not need preflight or container; if you target both mini programs and web (H5), wrap this in env-specific config
     preflight: false,
     container: false,
   },
