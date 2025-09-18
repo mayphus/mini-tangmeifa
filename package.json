@@ -1,20 +1,11 @@
 {
-  "name": "weapp-vite-tailwindcss-template",
+  "name": "ideas-hub",
   "type": "module",
-  "version": "1.0.2",
+  "version": "0.1.0",
   "private": true,
-  "description": "原生微信小程序 weapp-vite + tailwindcss 模板",
-  "author": "ice breaker <1324318532@qq.com>",
+  "description": "Ideas Hub mini program scaffold",
+  "author": "Mayphus",
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/weapp-vite/weapp-vite.git",
-    "directory": "apps/weapp-vite-tailwindcss-template"
-  },
-  "bugs": {
-    "url": "https://github.com/weapp-vite/weapp-vite/issues"
-  },
-  "keywords": [],
   "scripts": {
     "dev": "weapp-vite dev",
     "dev:open": "weapp-vite dev -o",

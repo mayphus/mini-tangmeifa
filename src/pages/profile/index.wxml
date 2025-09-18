@@ -1,9 +1,3 @@
-<view>
-  <Navbar />
-  <view class="flex items-center justify-center">
-    <view class="text-center">
-      <image class="w-[200px] h-[190px]" src="/logo.png" />
-      <view bind:tap="onClick">ice breaker</view>
-    </view>
-  </view>
+<view class="flex min-h-screen items-center justify-center bg-slate-100">
+  <text class="text-base text-slate-600">Profile page ready for content</text>
 </view>

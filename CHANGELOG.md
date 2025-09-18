@@ -1,9 +1,7 @@
-# weapp-vite-tailwindcss-template
+# Changelog
 
-## 1.0.2
+All notable changes to this project will be documented in this file.
 
-### Patch Changes
+## [Unreleased]
 
-- [`0ae2a53`](https://github.com/weapp-vite/weapp-vite/commit/0ae2a53198b8d3ab3e8a9ac18ee125e2017a8f51) Thanks [@sonofmagic](https://github.com/sonofmagic)! - chore: change website url
-
-## 1.0.1
+- Project scaffold reset and ready for custom features.

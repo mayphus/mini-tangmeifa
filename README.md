@@ -1,28 +1,13 @@
-# weapp-vite-tailwindcss-template
+# Ideas Hub
 
-`weapp-vite` 集成 `tailwindcss` 的模板
+Minimal starting point for a WeChat mini program powered by `weapp-vite` and Tailwind CSS.
 
-## 使用方式
+## Available scripts
 
-### 开发
+- `pnpm dev` - start the development build and link with WeChat DevTools
+- `pnpm dev --open` - start dev mode and automatically open the WeChat DevTools
+- `pnpm build` - produce the production bundle in `dist/`
+- `pnpm open` - open the project in the WeChat DevTools
+- `pnpm g <path>` - scaffold a new page or component
 
-- `pnpm dev`
-
-- `pnpm dev --open` 可以打包并直接启动微信开发者工具
-
-### 构建
-
-`pnpm build`
-
-### 打开微信开发者工具
-
-`pnpm open`
-
-### 生成组件/页面
-
-`pnpm g path/to/your/component`
-
-## 文档地址
-
-0. `weapp-vite`: https://vite.icebreaker.top/
-1. `weapp-tailwindcss`: https://tw.icebreaker.top/
+Feel free to adapt the configuration files in the project root before shipping your first feature.
