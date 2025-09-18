@@ -1,8 +1,24 @@
 {
-  "description": "Private project configuration file. Entries here override the same fields in project.config.json. Sync project-specific changes here first. Docs: https://developers.weixin.qq.com/miniprogram/dev/devtools/projectconfig.html",
-  "projectname": "ideas-hub",
-  "setting": {
-    "compileHotReLoad": true
-  },
-  "libVersion": "development"
+    "description": "Private project configuration file. Entries here override the same fields in project.config.json. Sync project-specific changes here first. Docs: https://developers.weixin.qq.com/miniprogram/dev/devtools/projectconfig.html",
+    "projectname": "mini-tangmeifa",
+    "setting": {
+        "compileHotReLoad": true,
+        "urlCheck": true,
+        "coverView": false,
+        "lazyloadPlaceholderEnable": false,
+        "skylineRenderEnable": true,
+        "preloadBackgroundData": false,
+        "autoAudits": false,
+        "useApiHook": true,
+        "useApiHostProcess": true,
+        "showShadowRootInWxmlPanel": false,
+        "useStaticServer": false,
+        "useLanDebug": false,
+        "showES6CompileOption": false,
+        "checkInvalidKey": true,
+        "ignoreDevUnusedFiles": true,
+        "bigPackageSizeSupport": false
+    },
+    "libVersion": "development",
+    "condition": {}
 }
