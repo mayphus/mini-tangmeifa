@@ -4,36 +4,36 @@
       <image class="h-20 w-20 rounded-2xl border border-slate-200 object-cover shadow-sm" src="{{profile.avatar}}" mode="aspectFill" />
       <view class="flex-1">
         <view class="text-xl font-semibold">{{profile.name}}</view>
-        <view class="mt-1 text-sm text-slate-500">{{profile.title}}</view>
-        <view class="mt-1 text-xs text-slate-500">{{profile.tagline}}</view>
-        <view class="mt-3 text-xs text-slate-400">所在地：{{profile.location}}</view>
+        <view wx:if="{{profile.title}}" class="mt-1 text-sm text-slate-500">{{profile.title}}</view>
+        <view wx:if="{{profile.tagline}}" class="mt-1 text-xs text-slate-500">{{profile.tagline}}</view>
+        <view wx:if="{{profile.location}}" class="mt-3 text-xs text-slate-400">所在地：{{profile.location}}</view>
       </view>
       <view class="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-medium tracking-wide text-slate-600" bindtap="handleAction" data-action="follow">
         关注
       </view>
     </view>
-    <view class="mt-4 rounded-2xl bg-slate-50 p-4 text-xs text-slate-600">
+    <view wx:if="{{profile.bio}}" class="mt-4 rounded-2xl bg-slate-50 p-4 text-xs text-slate-600">
       {{profile.bio}}
     </view>
   </view>
 
-  <view class="mt-5 grid grid-cols-3 gap-3">
+  <view wx:if="{{stats.length}}" class="mt-5 grid gap-3" style="grid-template-columns: {{layout.statsTemplate}};">
     <view wx:for="{{stats}}" wx:key="label" class="rounded-3xl bg-white px-3 py-4 text-center shadow-sm">
       <view class="text-2xl font-semibold text-slate-700">{{item.value}}</view>
       <view class="mt-1 text-xs text-slate-500">{{item.label}}</view>
     </view>
   </view>
 
-  <view class="mt-5 grid grid-cols-3 gap-3">
+  <view wx:if="{{actions.length}}" class="mt-5 grid gap-3" style="grid-template-columns: {{layout.actionsTemplate}};">
     <view wx:for="{{actions}}" wx:key="id" class="rounded-3xl border border-slate-200 bg-white px-3 py-3 text-center text-xs font-medium tracking-wide text-slate-600 shadow-sm" bindtap="handleAction" data-action="{{item.id}}" data-label="{{item.label}}">
       {{item.label}}
     </view>
   </view>
 
-  <view class="mt-6 rounded-3xl bg-white p-5 shadow-sm">
+  <view wx:if="{{ideas.length}}" class="mt-6 rounded-3xl bg-white p-5 shadow-sm">
     <view class="flex items-baseline justify-between">
       <text class="text-lg font-semibold text-slate-800">专注领域</text>
-      <text class="text-xs text-slate-500" bindtap="handleAction" data-action="view-all">查看全部</text>
+      <text wx:if="{{ideas.length > 3}}" class="text-xs text-slate-500" bindtap="handleAction" data-action="view-all">查看全部</text>
     </view>
     <block wx:for="{{ideas}}" wx:key="id">
       <view class="mt-4 rounded-2xl border border-slate-100 p-4" bindtap="handleIdeaTap" data-title="{{item.title}}">
@@ -50,7 +50,7 @@
     </block>
   </view>
 
-  <view class="mt-6 rounded-3xl bg-white p-5 shadow-sm">
+  <view wx:if="{{updates.length}}" class="mt-6 rounded-3xl bg-white p-5 shadow-sm">
     <view class="text-lg font-semibold text-slate-800">近期动态</view>
     <block wx:for="{{updates}}" wx:key="id">
       <view class="mt-4 flex items-start gap-3">

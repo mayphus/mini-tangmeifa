@@ -24,6 +24,11 @@ interface UpdateItem {
   timestamp: string
 }
 
+interface LayoutConfig {
+  statsTemplate: string
+  actionsTemplate: string
+}
+
 interface PageData {
   profile: {
     name: string
@@ -37,6 +42,7 @@ interface PageData {
   actions: QuickAction[]
   ideas: IdeaItem[]
   updates: UpdateItem[]
+  layout: LayoutConfig
 }
 
 Page<PageData>({
@@ -113,6 +119,14 @@ Page<PageData>({
         timestamp: '社区',
       },
     ],
+    layout: {
+      statsTemplate: 'repeat(1, minmax(0, 1fr))',
+      actionsTemplate: 'repeat(1, minmax(0, 1fr))',
+    },
+  },
+
+  onLoad() {
+    this.updateLayout()
   },
 
   handleAction(event) {
@@ -136,5 +150,25 @@ Page<PageData>({
       title: `打开：${title}`,
       icon: 'none',
     })
+  },
+
+  updateLayout() {
+    const statsTemplate = this.resolveGridTemplate(this.data.stats?.length ?? 0)
+    const actionsTemplate = this.resolveGridTemplate(this.data.actions?.length ?? 0)
+
+    this.setData({
+      'layout.statsTemplate': statsTemplate,
+      'layout.actionsTemplate': actionsTemplate,
+    })
+  },
+
+  resolveGridTemplate(count: number): string {
+    if (count <= 1)
+      return 'repeat(1, minmax(0, 1fr))'
+    if (count === 2)
+      return 'repeat(2, minmax(0, 1fr))'
+    if (count === 4)
+      return 'repeat(2, minmax(0, 1fr))'
+    return 'repeat(3, minmax(0, 1fr))'
   },
 })
