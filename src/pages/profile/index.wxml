@@ -5,10 +5,11 @@
       <view class="flex-1">
         <view class="text-xl font-semibold">{{profile.name}}</view>
         <view class="mt-1 text-sm text-indigo-100">{{profile.title}}</view>
-        <view class="mt-3 text-xs text-indigo-100">Location: {{profile.location}}</view>
+        <view class="mt-1 text-xs text-indigo-100/80">{{profile.tagline}}</view>
+        <view class="mt-3 text-xs text-indigo-100">所在地：{{profile.location}}</view>
       </view>
       <view class="rounded-full bg-white/20 px-4 py-2 text-xs font-medium tracking-wide" bindtap="handleAction" data-action="follow">
-        Follow
+        關注
       </view>
     </view>
     <view class="mt-4 rounded-2xl bg-white/10 p-4 text-xs text-indigo-100">
@@ -23,16 +24,16 @@
     </view>
   </view>
 
-  <view class="mt-5 flex flex-nowrap gap-3">
-    <view wx:for="{{actions}}" wx:key="id" class="flex-1 rounded-3xl border border-indigo-100 bg-indigo-50 px-4 py-3 text-center text-sm font-medium text-indigo-700 shadow-sm" bindtap="handleAction" data-action="{{item.id}}">
+  <view class="mt-5 grid grid-cols-3 gap-3">
+    <view wx:for="{{actions}}" wx:key="id" class="rounded-3xl border border-indigo-100 bg-indigo-50 px-3 py-3 text-center text-xs font-medium tracking-wide text-indigo-700 shadow-sm" bindtap="handleAction" data-action="{{item.id}}" data-label="{{item.label}}">
       {{item.label}}
     </view>
   </view>
 
   <view class="mt-6 rounded-3xl bg-white p-5 shadow-sm">
     <view class="flex items-baseline justify-between">
-      <text class="text-lg font-semibold text-slate-800">Ideas in progress</text>
-      <text class="text-xs text-indigo-600" bindtap="handleAction" data-action="view-all">View all</text>
+      <text class="text-lg font-semibold text-slate-800">專注領域</text>
+      <text class="text-xs text-indigo-600" bindtap="handleAction" data-action="view-all">查看全部</text>
     </view>
     <block wx:for="{{ideas}}" wx:key="id">
       <view class="mt-4 rounded-2xl border border-slate-100 p-4" bindtap="handleIdeaTap" data-title="{{item.title}}">
@@ -50,7 +51,7 @@
   </view>
 
   <view class="mt-6 rounded-3xl bg-white p-5 shadow-sm">
-    <view class="text-lg font-semibold text-slate-800">Latest activity</view>
+    <view class="text-lg font-semibold text-slate-800">近期動態</view>
     <block wx:for="{{updates}}" wx:key="id">
       <view class="mt-4 flex items-start gap-3">
         <view class="mt-1 h-2.5 w-2.5 rounded-full bg-indigo-500"></view>
