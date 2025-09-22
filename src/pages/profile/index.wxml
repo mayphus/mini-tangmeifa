@@ -1,5 +1,5 @@
 <scroll-view class="min-h-screen bg-slate-100 px-4 pb-8" scroll-y>
-  <view class="mt-4 rounded-3xl bg-white px-5 pb-6 pt-5 text-slate-800">
+  <view class="mt-4 rounded-3xl px-5 pb-6 pt-5 text-slate-800">
     <view class="flex items-end gap-4">
       <image class="h-24 w-24 rounded-full border border-slate-200 object-cover" src="{{profile.avatar}}" mode="aspectFill" />
       <view class="flex-1">
