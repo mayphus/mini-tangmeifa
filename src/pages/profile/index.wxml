@@ -1,7 +1,7 @@
 <scroll-view class="min-h-screen bg-slate-100 px-4 pb-8" scroll-y>
   <view class="mt-4 rounded-2xl bg-white p-5 text-slate-800">
-    <view class="flex items-start gap-4">
-      <image class="h-20 w-20 rounded-xl border border-slate-200 object-cover" src="{{profile.avatar}}" mode="aspectFill" />
+    <view class="flex items-end gap-4">
+      <image class="h-24 w-24 rounded-full border border-slate-200 object-cover" src="{{profile.avatar}}" mode="aspectFill" />
       <view class="flex-1">
         <view class="text-xl font-semibold">{{profile.name}}</view>
         <view wx:if="{{profile.title}}" class="mt-1 text-sm text-slate-500">{{profile.title}}</view>
