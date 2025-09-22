@@ -6,7 +6,7 @@
         <view class="text-xl font-semibold">{{profile.name}}</view>
         <view wx:if="{{profile.title}}" class="mt-1 text-sm text-slate-500">{{profile.title}}</view>
         <view wx:if="{{profile.tagline}}" class="mt-1 text-xs text-slate-500">{{profile.tagline}}</view>
-        <view wx:if="{{profile.location}}" class="mt-3 text-xs text-slate-400">所在地：{{profile.location}}</view>
+        <view wx:if="{{profile.location}}" class="mt-3 text-xs text-slate-400">{{layout.locationPrefix}}{{profile.location}}</view>
       </view>
     </view>
     <view wx:if="{{profile.bio}}" class="mt-4 text-xs leading-relaxed text-slate-600">
@@ -14,17 +14,17 @@
     </view>
   </view>
 
-  <!-- <view wx:if="{{actions.length}}" class="mt-3 rounded-2xl bg-white">
+  <view wx:if="{{actions.length}}" class="mt-3 rounded-2xl bg-white">
     <block wx:for="{{actions}}" wx:key="id" wx:for-index="idx">
       <view class="flex items-center justify-between px-4 py-3 text-sm text-slate-700 {{idx ? 'border-t border-slate-100' : ''}}" bindtap="handleAction" data-action="{{item.id}}" data-label="{{item.label}}">
         <text>{{item.label}}</text>
         <text class="text-xs text-slate-400">></text>
       </view>
     </block>
-  </view> -->
+  </view>
 
   <view wx:if="{{updates.length}}" class="mt-4 rounded-2xl bg-white p-5">
-    <view class="text-lg font-semibold text-slate-800">近期动态</view>
+    <view class="text-lg font-semibold text-slate-800">{{layout.updatesTitle}}</view>
     <block wx:for="{{updates}}" wx:key="id">
       <view class="mt-4 flex items-start gap-3">
         <view class="mt-1 h-2.5 w-2.5 rounded-full bg-slate-300"></view>
@@ -39,8 +39,8 @@
 
   <view wx:if="{{ideas.length}}" class="mt-4 rounded-2xl bg-white p-5">
     <view class="flex items-baseline justify-between">
-      <text class="text-lg font-semibold text-slate-800">专注领域</text>
-      <text wx:if="{{ideas.length > 3}}" class="text-xs text-slate-500" bindtap="handleAction" data-action="view-all">查看全部</text>
+      <text class="text-lg font-semibold text-slate-800">{{layout.ideasTitle}}</text>
+      <text wx:if="{{ideas.length > 3}}" class="text-xs text-slate-500" bindtap="handleAction" data-action="view-all">{{layout.viewAllLabel}}</text>
     </view>
     <block wx:for="{{ideas}}" wx:key="id">
       <view class="mt-4 rounded-xl border border-slate-100 p-4" bindtap="handleIdeaTap" data-title="{{item.title}}">

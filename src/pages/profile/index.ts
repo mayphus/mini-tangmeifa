@@ -26,6 +26,10 @@ interface UpdateItem {
 
 interface LayoutConfig {
   statsTemplate: string
+  updatesTitle: string
+  ideasTitle: string
+  locationPrefix: string
+  viewAllLabel: string
 }
 
 interface PageData {
@@ -55,7 +59,7 @@ Page<PageData>({
       bio: '专精于跨领域整合的工程师，连接软件、硬件与智能系统，打造实用且有温度的解决方案。',
     },
     stats: [
-      { label: '专注领域', value: 4 },
+      { label: '想法', value: 4 },
       { label: '探索主题', value: 4 },
       { label: '创客兴趣', value: 4 },
     ],
@@ -69,7 +73,7 @@ Page<PageData>({
         id: 'idea-digital-products',
         title: '打造实用的数字体验',
         description: '将复杂逻辑转化为直觉流程，设计兼具温度与效率的应用界面。',
-        status: '专注领域',
+        status: '想法',
         tags: ['软件', '产品'],
         updated: '持续进行中',
       },
@@ -77,7 +81,7 @@ Page<PageData>({
         id: 'idea-smart-devices',
         title: '组装智慧小装置',
         description: '让电子元件能感知世界、回应需求，为日常情境注入智能互动。',
-        status: '专注领域',
+        status: '想法',
         tags: ['硬件', '物联网'],
         updated: '持续进行中',
       },
@@ -85,7 +89,7 @@ Page<PageData>({
         id: 'idea-mechanical-design',
         title: '机械设计与制造',
         description: '从CAD建模到CNC与3D打印，以精密结构支撑完整的产品实现。',
-        status: '专注领域',
+        status: '想法',
         tags: ['机械', '制造'],
         updated: '持续进行中',
       },
@@ -93,7 +97,7 @@ Page<PageData>({
         id: 'idea-smart-home',
         title: '智能家居自动化',
         description: '结合感测与联网技术，打造既舒适又节能的智慧生活情境。',
-        status: '专注领域',
+        status: '想法',
         tags: ['自动化', '居家'],
         updated: '持续进行中',
       },
@@ -120,6 +124,10 @@ Page<PageData>({
     ],
     layout: {
       statsTemplate: 'repeat(1, minmax(0, 1fr))',
+      updatesTitle: '更新',
+      ideasTitle: '想法',
+      locationPrefix: '所在地：',
+      viewAllLabel: '查看全部',
     },
   },
 
