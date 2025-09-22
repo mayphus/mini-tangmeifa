@@ -50,7 +50,7 @@ Page<PageData>({
       name: '汤美法',
       title: '好奇心驱动的创造者',
       location: '中国杭州',
-      avatar: 'https://github.com/mayphus.png',
+      avatar: './avatar.png',
       tagline: '但使灵台澄似鉴，不须蓍草卜行蹊',
       bio: '专精于跨领域整合的工程师，连接软件、硬件与智能系统，打造实用且有温度的解决方案。',
     },
