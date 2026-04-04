@@ -9,6 +9,7 @@
     "postbuild": "npm run build:css && npm run build:js-fix",
     "build:css": "postcss src/app.scss -o dist/app.wxss",
     "build:js-fix": "sed -i '' 's/^(function(){//' dist/app.js && sed -i '' 's/}).call(this);$//' dist/app.js && sed -i '' 's/^(function(){//' dist/pages/profile/index.js && sed -i '' 's/}).call(this);$//' dist/pages/profile/index.js",
+    "preview": "node preview.js",
     "postinstall": "weapp-tw patch"
   },
   "devDependencies": {
