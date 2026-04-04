@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+package-lock.json
+
+# build artifacts
+dist/
+build/
+.shadow-cljs/
+.cpcache/
+manifest.edn
+
+# private files
+private.key
+preview.jpg
+
+# misc
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# next.js (if any)
+.next/
+out/

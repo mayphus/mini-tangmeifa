@@ -1,0 +1,11 @@
+{:source-paths ["src"]
+ :builds
+ {:app {:target :browser
+        :output-dir "dist"
+        :asset-path "/"
+        :modules {:app {:entries [mini-tangmeifa-lisp.app]}}}
+  :profile-index {:target :browser
+                  :output-dir "dist"
+                  :asset-path "/"
+                  :modules {:profile-index {:entries [mini-tangmeifa-lisp.pages.profile.index]
+                                           :output-name "pages/profile/index.js"}}}}}

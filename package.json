@@ -1,0 +1,25 @@
+{
+  "name": "mini-tangmeifa-lisp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "shadow-cljs watch app profile-index",
+    "build": "shadow-cljs release app profile-index && npm run postbuild",
+    "postbuild": "npm run build:css && npm run build:js-fix",
+    "build:css": "postcss src/app.scss -o dist/app.wxss",
+    "build:js-fix": "sed -i '' 's/^(function(){//' dist/app.js && sed -i '' 's/}).call(this);$//' dist/app.js && sed -i '' 's/^(function(){//' dist/pages/profile/index.js && sed -i '' 's/}).call(this);$//' dist/pages/profile/index.js",
+    "postinstall": "weapp-tw patch"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "miniprogram-ci": "^2.1.31",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.0",
+    "postcss-rem-to-responsive-pixel": "^6.0.1",
+    "sass": "^1.92.1",
+    "shadow-cljs": "^2.28.21",
+    "tailwindcss": "^3.4.17",
+    "weapp-tailwindcss": "^4.3.2"
+  }
+}
