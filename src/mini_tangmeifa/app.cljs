@@ -1,4 +1,4 @@
-(ns mini-tangmeifa-lisp.app)
+(ns mini-tangmeifa.app)
 
 (defn init []
   (js/App (clj->js {:globalData {}

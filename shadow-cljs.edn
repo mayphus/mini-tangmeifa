@@ -3,9 +3,9 @@
  {:app {:target :browser
         :output-dir "dist"
         :asset-path "/"
-        :modules {:app {:entries [mini-tangmeifa-lisp.app]}}}
+        :modules {:app {:entries [mini-tangmeifa.app]}}}
   :profile-index {:target :browser
                   :output-dir "dist"
                   :asset-path "/"
-                  :modules {:profile-index {:entries [mini-tangmeifa-lisp.pages.profile.index]
+                  :modules {:profile-index {:entries [mini-tangmeifa.pages.profile.index]
                                            :output-name "pages/profile/index.js"}}}}}

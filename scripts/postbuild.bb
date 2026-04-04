@@ -5,7 +5,7 @@
 
 (def dist-dir "dist")
 (def src-profile-dir (str dist-dir "/pages/profile"))
-(def original-src "/Users/mayphus/workspace/mini-tangmeifa/src")
+(def original-src "/Users/mayphus/workspace/mini-tangmeifa_old/src")
 
 ;; --- 1. JS Fixes (Strip IIFE) ---
 (defn fix-js [path]
