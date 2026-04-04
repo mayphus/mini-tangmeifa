@@ -1,3 +1,13 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Fix for Mini Program horizontal overflow and box-sizing */
+view, text, scroll-view, image, block {
+  box-sizing: border-box;
+}
+
+scroll-view {
+  width: 100%;
+  overflow-x: hidden;
+}

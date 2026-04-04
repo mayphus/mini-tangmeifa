@@ -6,9 +6,8 @@
   "scripts": {
     "dev": "shadow-cljs watch app profile-index",
     "build": "shadow-cljs release app profile-index && npm run postbuild",
-    "postbuild": "npm run build:css && npm run build:js-fix",
+    "postbuild": "npm run build:css && bb scripts/postbuild.bb",
     "build:css": "postcss src/app.scss -o dist/app.wxss",
-    "build:js-fix": "sed -i '' 's/^(function(){//' dist/app.js && sed -i '' 's/}).call(this);$//' dist/app.js && sed -i '' 's/^(function(){//' dist/pages/profile/index.js && sed -i '' 's/}).call(this);$//' dist/pages/profile/index.js",
     "preview": "node preview.js",
     "postinstall": "weapp-tw patch"
   },
