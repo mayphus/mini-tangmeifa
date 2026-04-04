@@ -26,3 +26,4 @@ yarn-error.log*
 # next.js (if any)
 .next/
 out/
+[0-9a-f][0-9a-f][0-9a-f][0-9a-f]*
