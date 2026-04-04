@@ -4,7 +4,7 @@
 
 ```
 src/
-  mini_tangmeifa/  # ClojureScript source files (shadow-cljs)
+  tangmeifa_mini/  # ClojureScript source files (shadow-cljs)
     app.cljs             # Application entry point
     core.cljs            # Shared core logic
     pages/
@@ -22,7 +22,7 @@ dist/                    # Output directory for WeChat DevTools (ignored)
       index.wxss         # Page styles
 ```
 
-- **Lisp-First**: All logic must be written in ClojureScript within `src/mini_tangmeifa/`.
+- **Lisp-First**: All logic must be written in ClojureScript within `src/tangmeifa_mini/`.
 - **Interoperability**: Use `clj->js` to convert Clojure data structures for WeChat APIs (`App`, `Page`, `wx.*`).
 - **Post-Processing**: The WeChat environment requires `App()` and `Page()` to be at the top level. Our build script automatically strips the Shadow-CLJS IIFE wrapper.
 
@@ -35,7 +35,7 @@ dist/                    # Output directory for WeChat DevTools (ignored)
 
 ## Coding Style & Naming Conventions
 
-- **Language**: ClojureScript. Use hyphens for names in Lisp (`handle-action`) and underscores for directory names (`mini_tangmeifa`).
+- **Language**: ClojureScript. Use hyphens for names in Lisp (`handle-action`) and underscores for directory names (`tangmeifa_mini`).
 - **Styling**: Tailwind CSS with `weapp-tailwindcss` for Mini Program compatibility. Avoid illegal characters in class names (use `_` instead of `.` for fractions).
 - **Naming**: Follow Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `ci:`).
 

@@ -1,4 +1,4 @@
-(ns mini-tangmeifa.pages.profile.index)
+(ns tangmeifa-mini.pages.profile.index)
 
 (def initial-data
   {:profile {:name "汤美法"
