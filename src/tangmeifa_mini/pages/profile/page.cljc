@@ -2,11 +2,15 @@
 
 (def initial-data
   {:profile {:name "汤美法"
-             :title "好奇心驱动的创造者"
+             :title "不務正業的工程师"
              :location "中国杭州"
              :avatar "./avatar.png"
              :tagline "但使灵台澄似鉴，不须蓍草卜行蹊"
-             :bio "专精于跨领域整合的工程师，连接软件、硬件与智能系统，打造实用且有温度的解决方案。"}
+             :bio ["但使灵台澄似鉴，不须蓍草卜行蹊"
+                   "⚙️  只有一台3D打印机的废柴机械狗"
+                   "🕹️  焊接技术老牛的ESP32树莓派玩家"
+                   "⌨️  会用Lisp生成Rime输入法皮肤的电脑清灰人"
+                   "⛺️  梦想归隐的磨叽老爸"]}
    :stats [{:label "想法" :value 4}
            {:label "探索主题" :value 4}
            {:label "创客兴趣" :value 4}]
@@ -50,102 +54,99 @@
               :detail "设计并实现实用的微信小程序。"
               :timestamp "进行中"}]
    :layout {:statsTemplate "repeat(1, minmax(0, 1fr))"
-            :updatesTitle "更新"
-            :ideasTitle "想法"
+            :updatesTitle "最新动态"
+            :ideasTitle "灵感与想法"
             :locationPrefix "所在地："
             :viewAllLabel "查看全部"}})
 
 (def hero-section
-  [:view {:class "mt-4 rounded-[40rpx] border border-slate-100 bg-white p-5"}
-   [:view {:class "flex flex-col items-center"}
+  [:view {:class "mt-2 overflow-hidden rounded-2xl bg-white"}
+   [:view {:class "flex flex-col items-center pt-8 pb-6"}
     [:view {:class "relative"}
-     [:image {:class "h-28 w-28 rounded-full border-4 border-slate-50"
+     [:image {:class "h-24 w-24 rounded-full border-2 border-white shadow-sm"
               :src "{{profile.avatar}}"
-              :mode "aspectFill"}]
-     [:view {:class "absolute bottom-1 right-1 h-6 w-6 rounded-full border-2 border-white bg-green-400"}]]
-    [:view {:class "mt-4 text-center"}
-     [:view {:class "text-2xl font-bold tracking-tight text-slate-900"} "{{profile.name}}"]
+              :mode "aspectFill"}]]
+    [:view {:class "mt-4 text-center px-4"}
+     [:view {:class "text-xl font-bold text-slate-900"} "{{profile.name}}"]
      [:view {:wx:if "{{profile.title}}"
-             :class "mt-1 text-sm font-medium text-slate-500"}
+             :class "mt-1 text-sm text-slate-500"}
       "{{profile.title}}"]
-     [:view {:class "mt-4 flex flex-wrap justify-center gap-2"}
+     [:view {:class "mt-6 flex justify-center gap-8"}
       [:view {:wx:for "{{stats}}"
               :wx:key "label"
-              :class "rounded-full bg-slate-100 px-3 py-1"}
-       [:text {:class "text-xs font-semibold text-slate-700"} "{{item.value}}"]
-       [:text {:class "ml-1 text-[20rpx] text-slate-500"} "{{item.label}}"]]]]]
-   [:view {:class "mt-5 border-t border-slate-50 pt-5"}
+              :class "flex flex-col items-center"}
+       [:text {:class "text-lg font-bold text-slate-900"} "{{item.value}}"]
+       [:text {:class "mt-1 text-xs text-slate-500"} "{{item.label}}"]]]]]
+   [:view {:class "px-6 pb-6"}
     [:view {:wx:if "{{profile.tagline}}"
-            :class "mb-4 text-center text-sm italic text-slate-600"}
-     "\"{{profile.tagline}}\""]
+            :class "mb-4 text-sm text-slate-600 italic border-l-2 border-slate-200 pl-3"}
+     "{{profile.tagline}}"]
     [:view {:wx:if "{{profile.bio}}"
-            :class "text-xs leading-relaxed text-slate-500 text-justify"}
-     "{{profile.bio}}"]
+            :class "flex flex-col gap-2"}
+     [:view {:wx:for "{{profile.bio}}"
+             :wx:key "*this"
+             :class "text-sm leading-relaxed text-slate-600"}
+      "{{item}}"]]
     [:view {:wx:if "{{profile.location}}"
-            :class "mt-4 flex items-center justify-center text-[22rpx] text-slate-400"}
-     [:view {:class "mr-1 h-2 w-2 rounded-full bg-slate-300"}]
-     "{{layout.locationPrefix}}{{profile.location}}"]]])
+            :class "mt-5 flex items-center text-xs text-slate-400"}
+     "• {{layout.locationPrefix}}{{profile.location}}"]]])
 
 (def actions-section
-  [:view {:class "mt-5 flex gap-3"}
+  [:view {:class "mt-4 flex gap-3"}
    [:view {:wx:for "{{actions}}"
            :wx:key "id"
-           :class "flex-1 rounded-2xl border border-slate-100 bg-white py-3 text-center"
+           :class "flex-1 rounded-xl bg-white border border-slate-200 py-3 text-center active:bg-slate-50"
            :bindtap "handleAction"
            :data-action "{{item.id}}"
            :data-label "{{item.label}}"}
-    [:view {:class "text-xs font-medium text-slate-700"} "{{item.label}}"]]])
+    [:text {:class "text-sm font-medium text-slate-700"} "{{item.label}}"]]])
 
 (def updates-section
   [:view {:wx:if "{{updates.length}}"
-          :class "mt-7"}
-   [:view {:class "mb-3 flex items-center justify-between px-1"}
-    [:text {:class "text-lg font-bold text-slate-900"} "{{layout.updatesTitle}}"]
-    [:view {:class "h-1 w-12 rounded-full bg-slate-200"}]]
-   [:view {:class "flex flex-col gap-4"}
+          :class "mt-6"}
+   [:view {:class "mb-3 flex items-center px-1"}
+    [:text {:class "text-base font-bold text-slate-900"} "{{layout.updatesTitle}}"]]
+   [:view {:class "flex flex-col gap-3"}
     [:block {:wx:for "{{updates}}"
              :wx:key "id"}
-     [:view {:class "rounded-2xl border border-slate-100 bg-white p-4"}
-      [:view {:class "flex items-start justify-between gap-3"}
-       [:view {:class "flex-1"}
-        [:view {:class "text-sm font-bold text-slate-800"} "{{item.title}}"]
-        [:view {:class "mt-1 text-xs leading-relaxed text-slate-500"} "{{item.detail}}"]]
-       [:view {:class "rounded-lg bg-slate-50 px-2 py-1 text-[20rpx] font-medium text-slate-400"}
+     [:view {:class "rounded-2xl bg-white p-4"}
+      [:view {:class "flex items-start justify-between"}
+       [:view {:class "flex-1 pr-4"}
+        [:view {:class "text-base font-medium text-slate-900"} "{{item.title}}"]
+        [:view {:class "mt-1 text-sm leading-relaxed text-slate-500"} "{{item.detail}}"]]
+       [:view {:class "text-xs text-slate-400"}
         "{{item.timestamp}}"]]]]]])
 
 (def ideas-section
   [:view {:wx:if "{{ideas.length}}"
-          :class "mt-7"}
+          :class "mt-6"}
    [:view {:class "mb-3 flex items-center justify-between px-1"}
-    [:text {:class "text-lg font-bold text-slate-900"} "{{layout.ideasTitle}}"]
+    [:text {:class "text-base font-bold text-slate-900"} "{{layout.ideasTitle}}"]
     [:text {:wx:if "{{ideas.length > 3}}"
-            :class "text-xs font-medium text-blue-500"
+            :class "text-sm text-blue-500 active:opacity-80"
             :bindtap "handleAction"
             :data-action "view-all"}
      "{{layout.viewAllLabel}}"]]
-   [:view {:class "flex flex-col gap-4"}
+   [:view {:class "flex flex-col gap-3"}
     [:block {:wx:for "{{ideas}}"
              :wx:key "id"}
-     [:view {:class "overflow-hidden rounded-2xl border border-slate-100 bg-white"
+     [:view {:class "rounded-2xl bg-white p-4 active:bg-slate-50"
              :bindtap "handleIdeaTap"
              :data-title "{{item.title}}"}
-      [:view {:class "border-l-4 border-slate-800 p-4"}
-       [:view {:class "flex items-center justify-between"}
-        [:text {:class "text-base font-bold text-slate-800"} "{{item.title}}"]
-        [:text {:class "text-[20rpx] font-bold uppercase tracking-wider text-slate-400"} "{{item.status}}"]]
-       [:view {:class "mt-2 text-xs leading-relaxed text-slate-500"} "{{item.description}}"]
-       [:view {:class "mt-4 flex flex-wrap gap-2"}
-        [:text {:wx:for "{{item.tags}}"
-                :wx:key "*this"
-                :class "rounded-md bg-slate-50 px-2 py-0.5 text-[20rpx] font-medium text-slate-500"}
-         "#{{item}}"]]
-       [:view {:class "mt-4 flex items-center justify-between border-t border-slate-50 pt-3"}
-        [:view {:class "text-[20rpx] text-slate-300"} "{{item.updated}}"]
-        [:view {:class "flex h-4 w-4 items-center justify-center rounded-full bg-slate-50"}
-         [:view {:class "h-1 w-1 rounded-full bg-slate-300"}]]]]]]]])
+      [:view {:class "flex items-center justify-between mb-2"}
+       [:text {:class "text-base font-medium text-slate-900"} "{{item.title}}"]
+       [:text {:class "rounded bg-blue-50 px-2 py-0.5 text-xs text-blue-600"} "{{item.status}}"]]
+      [:view {:class "text-sm leading-relaxed text-slate-500 mb-3"} "{{item.description}}"]
+      [:view {:class "flex flex-wrap gap-2 mb-3"}
+       [:text {:wx:for "{{item.tags}}"
+               :wx:key "*this"
+               :class "rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600"}
+        "{{item}}"]]
+      [:view {:class "flex items-center text-xs text-slate-400"}
+       "{{item.updated}}"]]]]])
 
 (def page-template
-  [:scroll-view {:class "min-h-screen bg-slate-50 px-3 pb-10"
+  [:scroll-view {:class "min-h-screen bg-[#f7f8fa] px-4 py-4 pb-12"
                  :scroll-y true}
    hero-section
    actions-section
