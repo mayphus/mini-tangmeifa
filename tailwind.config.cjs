@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./dist/**/*.wxml"],
+  content: ["./src/tangmeifa_mini/**/*.{clj,cljc,cljs}"],
   theme: {
     extend: {},
   },

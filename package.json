@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "shadow-cljs watch app profile-index",
     "build": "shadow-cljs release app profile-index && npm run postbuild",
-    "postbuild": "npm run build:css && bb scripts/postbuild.bb",
+    "postbuild": "npm run build:css && bb --classpath src scripts/postbuild.bb",
     "build:css": "postcss src/app.scss -o dist/app.wxss",
     "preview": "node preview.js",
     "postinstall": "weapp-tw patch"

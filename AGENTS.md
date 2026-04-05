@@ -20,11 +20,20 @@ dist/                    # Output directory for WeChat DevTools (ignored)
       index.js           # Compiled and patched page logic
       index.wxml         # Page structure (copied from original)
       index.wxss         # Page styles
+src/static/              # Repo-local static assets copied into dist during postbuild
+  app.json               # WeChat Mini Program configuration source
+  sitemap.json           # Sitemap configuration source
+  theme.json             # Theme configuration source
+  pages/profile/
+    avatar.png           # Profile avatar asset
+src/tangmeifa_mini/pages/profile/page.cljc  # Lisp page definition rendered into WXML during postbuild
 ```
 
 - **Lisp-First**: All logic must be written in ClojureScript within `src/tangmeifa_mini/`.
 - **Interoperability**: Use `clj->js` to convert Clojure data structures for WeChat APIs (`App`, `Page`, `wx.*`).
-- **Post-Processing**: The WeChat environment requires `App()` and `Page()` to be at the top level. Our build script automatically strips the Shadow-CLJS IIFE wrapper.
+- **Static Assets**: Keep Mini Program JSON files and images under `src/static/`; postbuild copies them into `dist`.
+- **Template Source**: Define page structure in Lisp data under `src/tangmeifa_mini/.../*.cljc`; postbuild renders that into WXML artifacts.
+- **Post-Processing**: The WeChat environment requires `App()` and `Page()` to be at the top level. Our build script automatically strips the Shadow-CLJS IIFE wrapper and patches generated WXSS for Mini Program compatibility.
 
 ## Build, Test, and Development Commands
 
